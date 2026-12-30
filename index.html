@@ -3,80 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Макет Instax Mini на A4</title>
-<meta name="claude:search" content="Приложение раскладывает ваши фото карточками формата Instax Mini на листе A4 и сохраняет PDF для печати. Можно двигать кадр, увеличивать, поворачивать и копировать снимки. Внизу карточки есть белое поле для подписи.">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<title>Макет Instax на A4</title>
+<meta name="claude:search" content="Приложение раскладывает ваши фото карточками Instax Mini, Square или Wide на листе A4 и сохраняет PDF для печати. Можно двигать кадр, увеличивать, поворачивать и копировать снимки. Внизу карточки есть белое поле для подписи.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;--bg:#eef6f4;--ink:#12302c;--soft:#57716d;--panel:#fff;--line:#cfe3de;--mint:#a9dccf;--accent:#c4472f;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1f1c;--ink:#e8f5f2;--soft:#9dbbb5;--panel:#19302c;--line:#2d4a45;--mint:#4f9486;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f1f1c;--ink:#e8f5f2;--soft:#9dbbb5;--panel:#19302c;--line:#2d4a45;--mint:#4f9486;color-scheme:dark}
+:root{box-sizing:border-box;height:100%;--canvas:#f5f5f5;--panel:#fff;--ink:#1e1e1e;--soft:#808080;--line:#e6e6e6;--field:#f5f5f5;--blue:#0d99ff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#2c2c2c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--canvas:#1e1e1e;--panel:#2c2c2c;--ink:#fff;--soft:#a6a6a6;--line:#444;--field:#383838;color-scheme:dark}}
+:root[data-theme=dark]{--canvas:#1e1e1e;--panel:#2c2c2c;--ink:#fff;--soft:#a6a6a6;--line:#444;--field:#383838;color-scheme:dark}
 *{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif}
-main{max-width:1040px;margin:auto;padding:28px 16px 320px}
-header{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px}
-h1{font:600 clamp(24px,4.2vw,40px)/1.15 Unbounded,system-ui,sans-serif;margin:0 0 10px;text-wrap:balance}
-p{margin:0;max-width:62ch;color:var(--soft)}
-.fan{display:flex;flex:none;padding-right:12px}
-.fan i{width:70px;height:112px;background:#fff;padding:8px 6px 24px;border-radius:3px;box-shadow:0 8px 20px #0003;transform:rotate(-12deg);margin-right:-20px}
-.fan i::before{content:"";display:block;height:100%;background:linear-gradient(#7cc4e8 55%,#5d9c63 56%)}
-.fan i:nth-child(2){transform:translateY(-10px);z-index:1}
-.fan i:nth-child(2)::before{background:radial-gradient(circle at 50% 68%,#ffe08a 0 9px,#0000 10px),linear-gradient(#6a62b5,#f08a6c 70%,#40304f 71%)}
-.fan i:nth-child(3){transform:rotate(12deg)}
-.fan i:nth-child(3)::before{background:linear-gradient(#a9dccf,#3f8577)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px}
-#pdf{margin-left:auto}
-button,.pick{font:600 14px "Golos Text",system-ui,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}
-button:hover:enabled,.pick:hover{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 25%,var(--panel))}
-.tools .pick:first-child{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.main,.main:hover:enabled{background:var(--accent);border-color:var(--accent);color:#fff}
+body{margin:0;height:100%;overflow:hidden;overflow:clip;display:grid;grid-template:48px minmax(0,1fr)/minmax(0,1fr) 260px;background:var(--canvas);color:var(--ink);font:13px/1.45 Inter,system-ui,sans-serif}
+header{grid-column:1/-1;display:flex;align-items:center;gap:4px;padding:0 8px 0 16px;background:#2c2c2c;color:#fff}
+h1{font-size:13px;font-weight:600;margin:0 auto 0 0;white-space:nowrap}
+button,.pick{font:500 13px Inter,system-ui,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 10px;border-radius:6px;cursor:pointer;text-align:center}
+button:hover:enabled,.pick:hover{background:var(--field)}
 button:disabled{opacity:.4;cursor:default}
-.pick:focus-within,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-input[type=range]{accent-color:var(--accent);vertical-align:middle;width:130px}
-#msg{min-height:1.5em;margin:12px 6px;color:var(--soft)}
-#sheets{background:color-mix(in srgb,var(--mint) 35%,var(--bg));border-radius:24px;padding:clamp(10px,3vw,28px);margin-bottom:22px}
-.sheet{position:relative;aspect-ratio:297/210;background:#fff;box-shadow:0 14px 34px #0b2a2433}
-.sheet+.sheet{margin-top:22px}
-.sheet canvas{position:absolute;touch-action:none;cursor:grab;outline:1px solid #ccc;width:18.182%;height:40.952%}
-.sheet canvas.on{outline:3px solid var(--accent);z-index:1}
-#bar{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(1000px,calc(100% - 20px));max-height:45vh;overflow:auto;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 16px 40px #0004;font-size:14px}
-#bar[hidden],#bgbar[hidden]{display:none}#bgbar{display:contents}
-.drag{outline:3px dashed var(--accent);outline-offset:-8px}
-@media(max-width:640px){.fan{display:none}#pdf{margin-left:0}}
+header button{background:none;border:0;color:#fff;min-width:32px}
+header button:hover:enabled{background:#444}
+header #zfit{min-width:56px}
+header .main,header .main:hover:enabled{background:var(--blue);padding:7px 14px;margin-left:8px;white-space:nowrap}
+.pick:focus-within,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.pick{position:relative;overflow:hidden}
+input[type=file]{position:absolute;top:0;left:0;opacity:0;width:1px;height:1px}
+input[type=range]{accent-color:var(--blue);width:130px;margin:0}
+aside{grid-area:2/2;position:relative;min-height:0;overscroll-behavior:contain;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line)}
+section{padding:12px 16px;border-bottom:1px solid var(--line)}
+h2{font-size:13px;font-weight:600;margin:0 0 8px}
+.col{display:grid;gap:6px}section[hidden]{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label:not(.pick){display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--soft);min-height:28px}
+#msg:empty,#bar[hidden],#bgbar[hidden]{display:none}
+#msg,#empty,#nojs{color:var(--soft);margin:0;padding:12px 16px}
+#bar:not([hidden])~#empty{display:none}
+#bgbar{display:grid;gap:6px;margin-top:6px}
+#sheets{grid-area:2/1;position:relative;overflow:hidden;overflow:clip;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#world{position:absolute;left:0;top:0;width:100%;padding:24px;transform-origin:0 0}
+.sheet{position:relative;aspect-ratio:297/210;background:#fff;box-shadow:0 1px 6px #0002}
+.sheet+.sheet{margin-top:24px}
+.sheet canvas{position:absolute;outline:1px solid #ccc;width:18.182%;height:40.952%;cursor:pointer}
+.sheet canvas.on{outline:2px solid var(--blue);z-index:1;cursor:move}
+#note{position:fixed;z-index:30;top:calc(56px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 12px 32px #0004}
+#note[hidden]{display:none}#note p{margin:0 0 10px}
+.drag{outline:2px dashed var(--blue);outline-offset:-6px}
+@media(max-width:700px){
+body{grid-template:48px minmax(0,1fr) 38%/minmax(0,1fr)}
+#sheets{grid-area:2/1}aside{grid-area:3/1;border-left:0;border-top:1px solid var(--line)}
+header{padding-left:10px}h1{font-size:12px}header button{min-width:28px;padding:7px 6px}
+}
+h1 select{font:600 13px Inter,system-ui,sans-serif;background:#383838;color:#fff;border:1px solid #555;border-radius:6px;padding:6px;max-width:100%}
 </style>
 </head>
 <body>
-<main>
-<header><div>
-<h1>Фото в формате Instax Mini</h1>
-<p>Карточка 54 × 86 мм, снимок 46 × 62 мм, снизу белое поле для подписи маркером. На лист A4 помещается 10 штук. Добавьте фото, при необходимости поправьте кадр (тяните снимок пальцем или мышью) и скачайте PDF.</p>
-</div><div class="fan" aria-hidden="true"><i></i><i></i><i></i></div></header>
-<div class="row tools">
+<header>
+<h1><select id="format" aria-label="Формат фото"><option value="mini">Instax Mini</option><option value="square">Instax Square</option><option value="wide">Instax Wide</option></select></h1>
+<button id="zout" aria-label="Отдалить">−</button><button id="zfit" title="Показать весь лист">100%</button><button id="zin" aria-label="Приблизить">+</button>
+<button id="pdf" class="main" disabled>Скачать PDF</button>
+</header>
+<div id="sheets"><div id="world"></div></div>
+<aside>
+<p id="nojs"><b>Кнопки пока не работают?</b> Вы открыли файл в режиме просмотра. Откройте приложение по ссылке в Safari или Chrome.</p>
+<section class="col">
+<h2>Макет A4</h2>
 <label class="pick">Добавить фото<input id="file" type="file" multiple accept="image/*,.heic,.heif,.tif,.tiff"></label>
 <label class="pick">Добавить фон на все<input id="bgall" type="file" accept="image/*,.heic,.heif,.tif,.tiff"></label>
 <button id="fill" disabled>Заполнить лист копиями</button>
-<button id="pdf" class="main" disabled>Скачать PDF</button>
-</div>
+</section>
 <div id="msg" role="status"></div>
-<div id="sheets"></div>
-<p><b>В центре печати:</b> попросите печатать в масштабе 100% («реальный размер»), без «вписать в страницу», в альбомной ориентации. Бумага: плотная матовая фотобумага, на ней маркер держится лучше. Режьте по серым линиям.</p>
-</main>
-<div id="bar" class="row" hidden>
-<label>Увеличение <input id="zoom" type="range" min="1" max="3" step="0.01"></label>
-<button data-a="rot">Повернуть</button><button data-a="left">Раньше</button><button data-a="right">Позже</button><button data-a="copy">Копия</button><button data-a="del">Удалить</button>
+<div id="bar" hidden>
+<section class="col" id="sphoto">
+<h2>Снимок</h2>
+<label>Масштаб <input id="zoom" type="range" min="1" max="3" step="0.01"></label>
+<button data-a="rot">Повернуть</button>
+</section>
+<section class="col" id="sbg" hidden>
+<h2>Фон</h2>
 <label class="pick">Добавить фон<input id="bgone" type="file" accept="image/*,.heic,.heif,.tif,.tiff"></label>
 <div id="bgbar" hidden>
-<label>Фон влево и вправо <input id="bgx" type="range" min="0" max="1" step="0.005"></label>
-<label>Фон вверх и вниз <input id="bgy" type="range" min="0" max="1" step="0.005"></label>
-<label>Размер фона <input id="bgzoom" type="range" min="1" max="3" step="0.01"></label>
-<button data-a="bgrot">Повернуть фон</button><button data-a="bgdel">Убрать фон</button>
+<label>По горизонтали <input id="bgx" type="range" min="0" max="1" step="0.005"></label>
+<label>По вертикали <input id="bgy" type="range" min="0" max="1" step="0.005"></label>
+<label>Масштаб <input id="bgzoom" type="range" min="1" max="3" step="0.01"></label>
+<div class="two"><button data-a="bgrot">Повернуть</button><button data-a="bgdel">Убрать</button></div>
 </div>
+</section>
+<section class="col">
+<h2>Карточка</h2>
+<div class="two"><button data-a="left">Раньше</button><button data-a="right">Позже</button><button data-a="copy">Копия</button><button data-a="del">Удалить</button></div>
+<button id="done">Готово</button>
+</section>
 </div>
+<p id="empty">Нажмите на карточку, чтобы настроить её.</p>
+</aside>
+<div id="note" role="alert" hidden><p><b>В центре печати:</b> попросите печатать в масштабе 100% («реальный размер»), без «вписать в страницу», в альбомной ориентации. Бумага: плотная матовая фотобумага, на ней маркер держится лучше. Режьте по серым линиям.</p><button id="noteok">Понятно</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let items=[],sel=null,commonBg=null;
+$('nojs').remove();
+let items=[],sel=null,layerSel='photo',commonBg=null;
 const say=t=>$('msg').textContent=t;
 
 // Кадр 46×62 мм: заполняем целиком, лишнее обрезаем
@@ -93,44 +113,48 @@ function photo(g,it,x,y,W,H){
   g.drawImage(it.src,-it.src.width/2,-it.src.height/2);
   g.restore();
 }
-// Вся карточка 54×86 мм; k = пикселей в миллиметре
-function paint(c,it){
-  const g=c.getContext('2d'),k=c.width/54;
+// Размеры в мм: карточка w×86, снимок iw×62, ix: боковое поле
+const FORMATS={mini:{w:54,iw:46,cols:5},square:{w:72,iw:62,cols:3},wide:{w:108,iw:99,cols:2}};
+let fmt='mini',F,perPage;
+function setFormat(name){
+  fmt=name;F={...FORMATS[name]};F.ix=(F.w-F.iw)/2;perPage=F.cols*2;
+}
+setFormat('mini');
+function paint(c,it,hl){ // hl: подсветка выбранного слоя, только на экране
+  const g=c.getContext('2d'),k=c.width/F.w;
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
   if(it.bg)photo(g,it.bg,0,0,c.width,c.height);
-  photo(g,it,4*k,7*k,46*k,62*k);
-  if(it.bg){g.fillStyle='#fff';g.fillRect(4*k,70.5*k,46*k,12.5*k)} // место для подписи
+  photo(g,it,F.ix*k,7*k,F.iw*k,62*k);
+  if(it.bg){g.fillStyle='#fff';g.fillRect(F.ix*k,70.5*k,F.iw*k,12.5*k)} // место для подписи
+  if(!hl)return;
+  g.strokeStyle='#0d99ff';g.lineWidth=k;
+  if(hl==='photo'){
+    g.strokeRect(F.ix*k,7*k,F.iw*k,62*k);
+    g.fillStyle='#0d99ff';
+    for(const x of [F.ix,F.ix+F.iw])for(const y of [7,69])g.fillRect((x-1.5)*k,(y-1.5)*k,3*k,3*k);
+  }else{
+    g.fillStyle='rgba(13,153,255,.4)';g.beginPath();g.rect(0,0,c.width,c.height);g.rect(F.ix*k,7*k,F.iw*k,62*k);g.rect(F.ix*k,70.5*k,F.iw*k,12.5*k);g.fill('evenodd');
+  }
 }
-const pos=i=>[9.5+(i%10%5)*56, 18+Math.floor(i%10/5)*88];
+const draw=c=>paint(c,c.item,c.item===sel?layerSel:null);
+const pos=i=>{
+  const n=i%perPage,x0=(297-F.cols*(F.w+2)+2)/2;
+  return [x0+(n%F.cols)*(F.w+2), 18+Math.floor(n/F.cols)*88];
+};
 
 function render(){
-  const box=$('sheets');box.textContent='';
-  const n=Math.max(1,Math.ceil(items.length/10));
+  const box=$('world');box.textContent='';
+  const n=Math.max(1,Math.ceil(items.length/perPage));
   for(let p=0;p<n;p++){const d=document.createElement('div');d.className='sheet';box.append(d)}
   items.forEach((it,i)=>{
     const c=document.createElement('canvas'),[x,y]=pos(i);
-    c.width=540;c.height=860;c.tabIndex=0;c.setAttribute('aria-label','Фото '+(i+1));
+    c.width=F.w*10;c.height=860;c.style.width=F.w/2.97+'%';c.tabIndex=0;c.setAttribute('aria-label','Фото '+(i+1));
     c.style.left=x/2.97+'%';c.style.top=y/2.1+'%';
     if(it===sel)c.className='on';
-    paint(c,it);
-    const pick=()=>{sel=it;box.querySelectorAll('canvas').forEach(e=>e.classList.toggle('on',e===c));bar()};
-    c.onfocus=pick;
-    let last=null,layer=it,W=460,H=620;
-    c.onpointerdown=e=>{
-      pick();last=e;c.setPointerCapture(e.pointerId);
-      const u=e.offsetX/c.clientWidth*54,v=e.offsetY/c.clientHeight*86;
-      const onBg=it.bg&&!(u>=4&&u<=50&&v>=7&&v<=69);
-      layer=onBg?it.bg:it;W=onBg?540:460;H=onBg?860:620;
-    };
-    c.onpointermove=e=>{
-      if(!last)return;
-      const k=540/c.clientWidth,m=metrics(layer,W,H),lim=v=>Math.min(1,Math.max(0,v));
-      if(m.dx>1)layer.px=lim(layer.px-(e.clientX-last.clientX)*k/m.dx);
-      if(m.dy>1)layer.py=lim(layer.py-(e.clientY-last.clientY)*k/m.dy);
-      last=e;paint(c,it);bar();
-    };
-    c.onpointerup=c.onpointercancel=()=>last=null;
-    box.children[Math.floor(i/10)].append(c);
+    paint(c,it,it===sel?layerSel:null);
+    c.item=it;
+    c.onkeydown=e=>{if(e.key==='Enter')select(it)};
+    box.children[Math.floor(i/perPage)].append(c);
   });
   $('pdf').disabled=$('fill').disabled=!items.length;
   bar();
@@ -138,10 +162,11 @@ function render(){
 function bar(){
   $('bar').hidden=!sel;if(!sel)return;
   $('zoom').value=sel.zoom;
+  $('sphoto').hidden=layerSel!=='photo';$('sbg').hidden=layerSel!=='bg';
   const b=sel.bg;$('bgbar').hidden=!b;
   if(b){$('bgx').value=b.px;$('bgy').value=b.py;$('bgzoom').value=b.zoom}
 }
-const repaint=()=>{const c=document.querySelector('.sheet canvas.on');if(c)paint(c,sel)};
+const repaint=()=>{const c=document.querySelector('.sheet canvas.on');if(c)draw(c)};
 // Ползунок влево/вверх двигает сам фон влево/вверх
 for(const [id,key] of [['bgx','px'],['bgy','py'],['bgzoom','zoom']])$(id).oninput=e=>{sel.bg[key]=+e.target.value;repaint()};
 const newBg=src=>({src,zoom:1,rot:0,px:.5,py:.5});
@@ -150,7 +175,7 @@ async function setBg(input,all){
   say('Загружаю фон…');
   try{
     const src=await load(f);
-    if(all){commonBg=src;items.forEach(it=>it.bg=newBg(src))}else if(target)target.bg=newBg(src);
+    if(all){commonBg=src;items.forEach(it=>it.bg=newBg(src))}else if(target){target.bg=newBg(src);layerSel='bg'}
     render();say(all?'Фон добавлен на все карточки.':'Фон добавлен.');
   }catch(e){say(`Не удалось открыть ${f.name}. Выберите JPG или PNG.`)}
 }
@@ -159,7 +184,7 @@ $('bgone').onchange=e=>setBg(e.target,false);
 
 $('zoom').oninput=e=>{
   sel.zoom=+e.target.value;
-  const c=document.querySelector('.sheet canvas.on');if(c)paint(c,sel);
+  const c=document.querySelector('.sheet canvas.on');if(c)draw(c);
 };
 $('bar').onclick=e=>{
   const a=e.target.dataset.a;if(!a||!sel)return;
@@ -174,10 +199,94 @@ $('bar').onclick=e=>{
   render();
 };
 $('fill').onclick=()=>{
-  const base=items.slice(),need=(10-items.length%10)%10;
+  const base=items.slice(),need=(perPage-items.length%perPage)%perPage;
   for(let i=0;i<need;i++){const s=base[i%base.length];items.push({...s,bg:s.bg&&{...s.bg}})}
   render();
 };
+
+// Просмотр макета как карты и настройка выбранного кадра
+const vp=$('sheets'),world=$('world'),view={x:0,y:0,s:1};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const apply=()=>{
+  world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;
+  $('zfit').textContent=Math.round(view.s*100)+'%';
+};
+function fit(){
+  const one=world.firstElementChild.offsetHeight+48;
+  view.s=Math.min(1,vp.clientHeight/one);
+  view.x=(vp.clientWidth-world.offsetWidth*view.s)/2;
+  view.y=Math.max(0,(vp.clientHeight-one*view.s)/2);apply();
+}
+function zoomMap(f,x,y){
+  const n=clamp(view.s*f,.3,8),k=n/view.s,r=vp.getBoundingClientRect();
+  view.x=x-r.left-(x-r.left-view.x)*k;view.y=y-r.top-(y-r.top-view.y)*k;view.s=n;apply();
+}
+function select(it,layer='photo'){
+  sel=it;layerSel=layer;
+  world.querySelectorAll('canvas').forEach(c=>{
+    const was=c.classList.contains('on'),on=c.item===it;
+    c.classList.toggle('on',on);if(was||on)draw(c);
+  });
+  bar();
+}
+// Нажатие выбирает слой, жесты меняют выбранный
+function layerAt(c,x,y){
+  const r=c.getBoundingClientRect(),u=(x-r.left)/r.width*F.w,v=(y-r.top)/r.height*86;
+  return u>=F.ix&&u<=F.ix+F.iw&&v>=7&&v<=69?'photo':'bg';
+}
+function target(c){
+  const bg=layerSel==='bg',layer=bg?c.item.bg:c.item;
+  return layer?{c,layer,W:bg?F.w*10:F.iw*10,H:bg?860:620}:null;
+}
+function adjust(t,f,dx,dy){
+  const l=t.layer;l.zoom=clamp(l.zoom*f,1,3);
+  const k=t.c.width/t.c.getBoundingClientRect().width,m=metrics(l,t.W,t.H);
+  if(m.dx>1)l.px=clamp(l.px-dx*k/m.dx,0,1);
+  if(m.dy>1)l.py=clamp(l.py-dy*k/m.dy,0,1);
+  draw(t.c);bar();
+}
+const pts=new Map();let g=null;
+const middle=()=>{
+  const [a,b=a]=[...pts.values()];
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};
+};
+vp.onpointerdown=e=>{
+  if(e.button>0||pts.size>1)return;
+  if(!pts.size){
+    const c=e.target.closest('canvas');
+    g={c,x:e.clientX,y:e.clientY,moved:false,edit:c&&c.item===sel?target(c):null};
+  }else g.moved=true;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  vp.setPointerCapture(e.pointerId);
+};
+vp.onpointermove=e=>{
+  if(!pts.has(e.pointerId))return;
+  if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;
+  g.moved=true;
+  const a=middle();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=middle();
+  const f=a.d&&b.d?b.d/a.d:1,dx=b.x-a.x,dy=b.y-a.y;
+  if(g.edit)adjust(g.edit,f,dx,dy);
+  else{view.x+=dx;view.y+=dy;zoomMap(f,b.x,b.y)}
+};
+vp.onpointerup=e=>{
+  if(!pts.delete(e.pointerId)||pts.size)return;
+  if(!g.moved){if(g.c)select(g.c.item,layerAt(g.c,g.x,g.y));else select(null)}
+};
+vp.onpointercancel=e=>pts.delete(e.pointerId);
+vp.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const unit=e.deltaMode?33:1,f=Math.exp(-e.deltaY*unit*(e.ctrlKey?.01:.0015));
+  const c=e.target.closest('canvas');
+  const t=c&&c.item===sel&&target(c);
+  if(t)adjust(t,f,0,0);
+  else zoomMap(f,e.clientX,e.clientY);
+},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+const step=f=>{const r=vp.getBoundingClientRect();zoomMap(f,r.left+r.width/2,r.top+r.height/2)};
+$('zin').onclick=()=>step(1.4);$('zout').onclick=()=>step(1/1.4);
+$('zfit').onclick=fit;$('done').onclick=()=>select(null);
+addEventListener('keydown',e=>{if(e.key==='Escape')select(null)});
+let width=innerWidth;addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;fit()}});
 
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
 function shrink(src,w,h){
@@ -220,30 +329,42 @@ document.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')};
 document.ondragleave=e=>{if(!e.relatedTarget)document.body.classList.remove('drag')};
 document.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');add([...e.dataTransfer.files])};
 
+// Водяной знак в верхнем и нижнем полях листа, карточки не задевает
+function watermark(pdf){
+  const text=Array(4).fill('INSTAX-FORMATTER-BY-JOSSMETTHH').join('-');
+  pdf.setFont('helvetica','bold');pdf.setFontSize(10);
+  pdf.setFontSize(10*277/pdf.getTextWidth(text));
+  pdf.setTextColor(200);
+  for(const y of [10,201])pdf.text(text,10,y,{baseline:'middle'});
+}
 const dl=window.claude&&window.claude.use?window.claude.use('downloads'):null;
 $('pdf').onclick=async()=>{
   $('pdf').disabled=true;say('Готовлю PDF…');
   try{
     const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
     pdf.viewerPreferences({PrintScaling:'None'});
-    const c=document.createElement('canvas');c.width=765;c.height=1219; // 54×86 мм, 360 dpi
+    const c=document.createElement('canvas');c.width=Math.round(F.w*360/25.4);c.height=1219; // 360 dpi
     for(let i=0;i<items.length;i++){
-      if(i&&i%10===0)pdf.addPage();
+      if(i&&i%perPage===0)pdf.addPage();
+      if(i%perPage===0)watermark(pdf);
       paint(c,items[i]);
       const [x,y]=pos(i);
-      pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',x,y,54,86);
-      pdf.setDrawColor(170);pdf.setLineWidth(.15);pdf.rect(x,y,54,86);
+      pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',x,y,F.w,86);
+      pdf.setDrawColor(170);pdf.setLineWidth(.15);pdf.rect(x,y,F.w,86);
     }
-    const data=pdf.output('blob'),filename='instax-mini-a4.pdf';
+    const data=pdf.output('blob'),filename=`instax-${fmt}-a4.pdf`;
     const d=dl&&await dl;
     if(d)await d.save({filename,data});
     else if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}
     else throw new Error('no downloads');
-    say('PDF готов.');
+    say('PDF готов.');$('note').hidden=false;
   }catch(e){say('PDF не сохранён. Нажмите «Скачать PDF» ещё раз и подтвердите загрузку; открывать страницу нужно в Claude под своим аккаунтом.')}
   $('pdf').disabled=false;
 };
-render();
+$('noteok').onclick=()=>$('note').hidden=true;
+$('format').onchange=e=>{setFormat(e.target.value);sel=null;render();fit()};
+setFormat($('format').value);
+render();fit();
 </script>
 </body>
 </html>
