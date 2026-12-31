@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Макет Instax на A4</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="Приложение раскладывает ваши фото карточками Instax Mini, Square или Wide на листе A4 и сохраняет PDF для печати. Можно двигать кадр, увеличивать, поворачивать и копировать снимки. Внизу карточки есть белое поле для подписи.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +48,7 @@ label:not(.pick){display:flex;justify-content:space-between;align-items:center;g
 @media(max-width:700px){
 body{grid-template:48px minmax(0,1fr) 38%/minmax(0,1fr)}
 #sheets{grid-area:2/1}aside{grid-area:3/1;border-left:0;border-top:1px solid var(--line)}
-header{padding-left:10px}h1{font-size:12px}header button{min-width:28px;padding:7px 6px}
+header{padding-left:10px}h1{font-size:12px}header button{min-width:28px;padding:7px 6px}#zin,#zout{display:none}
 }
 h1 select{font:600 13px Inter,system-ui,sans-serif;background:#383838;color:#fff;border:1px solid #555;border-radius:6px;padding:6px;max-width:100%}
 </style>
@@ -55,6 +57,7 @@ h1 select{font:600 13px Inter,system-ui,sans-serif;background:#383838;color:#fff
 <header>
 <h1><select id="format" aria-label="Формат фото"><option value="mini">Instax Mini</option><option value="square">Instax Square</option><option value="wide">Instax Wide</option></select></h1>
 <button id="zout" aria-label="Отдалить">−</button><button id="zfit" title="Показать весь лист">100%</button><button id="zin" aria-label="Приблизить">+</button>
+<button id="full" aria-label="На весь экран" title="На весь экран"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-3px"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
 <button id="pdf" class="main" disabled>Скачать PDF</button>
 </header>
 <div id="sheets"><div id="world"></div></div>
@@ -364,6 +367,14 @@ $('pdf').onclick=async()=>{
 $('noteok').onclick=()=>$('note').hidden=true;
 $('format').onchange=e=>{setFormat(e.target.value);sel=null;render();fit()};
 setFormat($('format').value);
+// Полноэкранный режим; iPhone его для страниц не поддерживает
+$('full').onclick=async()=>{
+  const d=document,el=d.documentElement;
+  try{
+    if(d.fullscreenElement||d.webkitFullscreenElement)await (d.exitFullscreen||d.webkitExitFullscreen).call(d);
+    else await (el.requestFullscreen||el.webkitRequestFullscreen).call(el);
+  }catch(e){say('Здесь полноэкранный режим недоступен. На iPhone откройте сайт в Safari, нажмите «Поделиться», затем «На экран Домой» и запускайте с значка.')}
+};
 render();fit();
 </script>
 </body>
